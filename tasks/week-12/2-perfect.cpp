@@ -10,6 +10,10 @@ int main() {
     int n; 
     cout << "Enter a number to check: ";
     cin >> n;
+    if (n <= 0) {
+        cout << "Enter a number greater than 0!";
+        return 1;
+    }
     int facnum = count(n);
     int factors[facnum];
 
