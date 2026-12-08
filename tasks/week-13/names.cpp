@@ -8,7 +8,7 @@ int main() {
     ifstream fin;
     fout.open("data/names.txt", ios::out);
 
-    if (!fin) {
+    if (!fout) {
         cout << "File not found!";
         return 404;
     }
@@ -33,5 +33,6 @@ int main() {
     while (getline(fin, fullname))
         cout << fullname << endl;
 
+    fin.close();
     return 0;
 }
