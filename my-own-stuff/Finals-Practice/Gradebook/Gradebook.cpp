@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <sstream>
 
 using namespace std;
 
@@ -9,7 +10,7 @@ struct Student {
     double marks[3];
     double average;
     char grade;
-}
+};
 
 int loadStudents(const string &filename, Student arr[], int maxSize);  
 
@@ -30,10 +31,10 @@ int main() {
 }
 
 int loadStudents(const string &filename, Student arr[], int maxSize) {
-    ifstream fin(infile);
+    ifstream fin(filename);
 
     if (!fin.is_open()) {
-        cout << "Could not open " << infile << '\n';
+        cout << "Could not open " << filename << '\n';
         return 0;
     }
 
@@ -53,16 +54,36 @@ int loadStudents(const string &filename, Student arr[], int maxSize) {
         getline(ss, temp, ',');
         arr[i].marks[2] = stod(temp);
 
-        arr[i].average = (marks[0] + marks[1] + marks[2]) / 3.0;
-        if (arr[i].average >= 90) { arr[i].grade = 'A*'}
-        else if (arr[i].average >= 80) { arr[i].grade = 'A'}
-        else if (arr[i].average >= 70) { arr[i].grade = 'B'}
-        else if (arr[i].average >= 60) { arr[i].grade = 'C'}
-        else if (arr[i].average >= 50) { arr[i].grade = 'D'}
-        else { arr[i].grade = 'F'}
+        arr[i].average = (arr[i].marks[0] + arr[i].marks[1] + arr[i].marks[2]) / 3.0;
+        if (arr[i].average >= 90) { arr[i].grade = 'A*';}
+        else if (arr[i].average >= 80) { arr[i].grade = 'A';}
+        else if (arr[i].average >= 70) { arr[i].grade = 'B';}
+        else if (arr[i].average >= 60) { arr[i].grade = 'C';}
+        else if (arr[i].average >= 50) { arr[i].grade = 'D';}
+        else { arr[i].grade = 'F';}
         i++;
     }
     return i;
 }
 
+void saveSummary(const string &filename, Student arr[], int count) {
+    ofstream fout(filename, ios::out);
 
+    double avg = 0;
+    int highest = 0;
+    for (int i = 0; i < count; i++) {
+        avg += arr[i].average;
+        if (arr[i].average > arr[highest].average)
+            highest = i;
+    }
+    avg /= count;
+
+    fout << "Class Average: " << avg << '\n' << '\n';
+    fout << "Highest scorrer: " << arr[highest].name << '\n' << '\n';
+    fout << "Failed Students:" << '\n';
+    for (int i = 0; i < count; i++) {
+        if (arr[i].average < 50)
+            fout << arr[i].name << '\n';
+    }
+
+}
