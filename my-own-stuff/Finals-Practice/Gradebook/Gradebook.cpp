@@ -13,7 +13,7 @@ struct Student {
 
 int loadStudents(const string &filename, Student arr[], int maxSize);  
 
-void saveSummary(const string &filenaem, Student arr[], int count);
+void saveSummary(const string &filename, Student arr[], int count);
 
 int main() {
     int maxSize = 10;
@@ -21,13 +21,11 @@ int main() {
 
     string infile = "student.txt";
     string outfile = "report.txt";
-    
-    ifstream fin(infile);
-    ofstream fout(outfile, ios::wri);
 
-    
+    saveSummary(outfile, students, loadStudents(infile, students, maxSize));
 
-
+    cout << "Report generated~\n";
 
     return 0;
 }
+
