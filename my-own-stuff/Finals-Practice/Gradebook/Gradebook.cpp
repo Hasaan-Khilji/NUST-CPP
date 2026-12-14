@@ -17,7 +17,7 @@ int loadStudents(const string &filename, Student arr[], int maxSize);
 void saveSummary(const string &filename, Student arr[], int count);
 
 int main() {
-    int maxSize = 10;
+    int maxSize = 100;
     Student students[maxSize];
 
     string infile = "student.txt";
@@ -55,8 +55,8 @@ int loadStudents(const string &filename, Student arr[], int maxSize) {
         arr[i].marks[2] = stod(temp);
 
         arr[i].average = (arr[i].marks[0] + arr[i].marks[1] + arr[i].marks[2]) / 3.0;
-        if (arr[i].average >= 90) { arr[i].grade = 'A*';}
-        else if (arr[i].average >= 80) { arr[i].grade = 'A';}
+        if (arr[i].average >= 90) { arr[i].grade = 'A';}
+        else if (arr[i].average >= 80) { arr[i].grade = 'a';}
         else if (arr[i].average >= 70) { arr[i].grade = 'B';}
         else if (arr[i].average >= 60) { arr[i].grade = 'C';}
         else if (arr[i].average >= 50) { arr[i].grade = 'D';}
