@@ -1,0 +1,15 @@
+Aalleen Zaib Sultan,10000
+Mshud ul Haq,11000
+Muhammad Abbas,30000
+Maimoon Jameel,40000
+Haider Abbas,50000
+HAroon Malik,60000
+Tashif Ahmed Qamar,70000
+Ahmed Hamid Bangash,80000
+Saad Zamaan,90000
+Muhammad Sadiq,90000
+Azeemuddin Khan,100000
+Shahneel Salman,110000
+Ahmed HUssain,120000
+Muhammad Haris,130000
+Hassan Khilji,150000

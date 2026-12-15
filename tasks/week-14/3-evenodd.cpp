@@ -4,13 +4,13 @@
 using namespace std;
 
 int count(int arr[], int size, int& evens, int& odds) {
-    ofstream even("data/evens.txt");
+    ofstream even("evens.txt");
     if (!even.is_open()) {
         cout << "Could not open/create file: evens.txt";
         return 1;
     }
 
-    ofstream odd("data/odds.txt");
+    ofstream odd("odds.txt");
     if (!even.is_open()) {
         cout << "Could not open/create file: odds.txt";
         return 1;
