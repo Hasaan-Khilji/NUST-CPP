@@ -131,7 +131,7 @@ void input(Book books[], int index) {
         cin.clear();
         cin.ignore(10000, '\n');
     }
-    cin.ignore();
+    cin.ignore(10000, '\n');
 }
 
 void display(Book books[], int size) {
