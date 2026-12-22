@@ -83,7 +83,11 @@ int main() {
 
 bool checkID(string ID) {
     string trimmedID = trim(ID);
-    for (int i = 0; i < trimmedID.length(); i++) {
+    int length = trimmedID.length();
+    if (length <= 0 || length > 15) {
+        return false;
+    }
+    for (int i = 0; i < length; i++) {
         if (trimmedID[i] < '0' || trimmedID[i] > '9')
             return false;
     }
@@ -105,13 +109,22 @@ void input(Book books[], int index) {
     cout << "Book ID: ";
     getline(cin, books[index].ID);
     while(!checkID(books[index].ID)) {
-        cout << "Please enter a valid ID: ";
+        cout << "Please enter a valid ID (max 15 digits): ";
         getline(cin, books[index].ID);
     }
+    books[index].ID = trim(books[index].ID);
     cout << "Title: ";
     getline(cin, books[index].title);
+    while(books[index].title.length() <= 0) {
+        cout << "Please enter a non-empty name: ";
+        getline(cin, books[index].title);
+    }
     cout << "Author: ";
     getline(cin, books[index].authorName);
+    while(books[index].authorName.length() <= 0) {
+        cout << "Please enter a non-empty name: ";
+        getline(cin, books[index].authorName);
+    }
     cout << "Price: ";
     while (!(cin >> books[index].price)) {
         cout << "Please Enter a valid value: ";
