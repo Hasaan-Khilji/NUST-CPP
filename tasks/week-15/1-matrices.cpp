@@ -20,7 +20,7 @@ int main() {
     int ch;
     cout << "\n\nWhat do you want to do?\n1) Add The Matrices\n2) Subtract the Matrices\n3) Display their Transpose\n0) Exit\n";
     while (!(cin >> ch) || ch > 3 || ch < 0) {
-        cout << "Please enter a vaLid number!\n";
+        cout << "Please enter a valid number!\n";
         cin.clear();
         cin.ignore(10000, '\n');
     };
@@ -36,7 +36,7 @@ int main() {
             add(A, B);
             break;
         case 2:
-            cout << "\nDIFFERENCES OF MATRICES";
+            cout << "\nDIFFERENCE OF MATRICES";
             subtract(A, B);
             break;
         case 3:
@@ -57,7 +57,7 @@ int main() {
 void input(int M[3][3]) {
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 3; j++) {
-            cout << "Etner value for M" << i+1 << j+1 << ": ";
+            cout << "Enter value for M" << i+1 << j+1 << ": ";
             while (!(cin >> M[i][j])) {
                 cout << "Please enter an integer: ";
                 cin.clear();
